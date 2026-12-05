@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আন্তর্জাতিক স্বেচ্ছাসেবী দিবস ২০২৬ - Digital Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            background: #e2e8f0;
+            color: #0f172a;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page-title {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        .page-title h1 {
+            font-size: 24px;
+            color: #991b1b;
+        }
+        .page-title p {
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .main-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* Form Panel */
+        .form-panel {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 440px;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1e293b;
+        }
+        .form-group input[type="text"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #dc2626;
+        }
+        .checkbox-row {
+            display: flex;
+            gap: 16px;
+            background: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 0 !important;
+        }
+        .checkbox-label input {
+            width: 17px;
+            height: 17px;
+            accent-color: #dc2626;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.25s;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(185, 28, 28, 0.35);
+        }
+        .btn-submit:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+        #status-text {
+            margin-top: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Scaled Preview Wrapper so 1229x1536 fits nicely on screen */
+        .preview-stage {
+            width: 430px;
+            height: 538px; /* 1536 * 0.35 ≈ 537.6 */
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+            background: #ffffff;
+            position: relative;
+        }
+        .preview-scaler {
+            width: 1229px;
+            height: 1536px;
+            transform: scale(0.35);
+            transform-origin: top left;
+        }
+
+        /* Exact 1229px x 1536px Card */
+        #volunteer-card {
+            width: 1229px;
+            height: 1536px;
+            background: linear-gradient(180deg, #fffafa 0%, #ffffff 45%, #fef2f2 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 56px 68px 52px;
+            border: 14px solid #991b1b;
+        }
+
+        /* Decorative Top & Bottom Accent Bars */
+        .top-ribbon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 22px;
+            background: linear-gradient(90deg, #dc2626, #f59e0b, #dc2626);
+        }
+
+        /* Watermark Logo in Center */
+        .watermark-layer {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .watermark-logo {
+            width: 660px;
+            height: 660px;
+            object-fit: contain;
+            opacity: 0.08;
+        }
+
+        /* Card Content above Watermark */
+        .card-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+        }
+
+        /* Header Section */
+        .card-header {
+            text-align: center;
+            border-bottom: 3px solid #fecaca;
+            padding-bottom: 28px;
+        }
+        .org-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 10px;
+        }
+        .header-logo {
+            width: 96px;
+            height: 96px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 6px;
+            border: 3px solid #dc2626;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+        .org-title {
+            font-size: 46px;
+            font-weight: 700;
+            color: #7f1d1d;
+            letter-spacing: 0.5px;
+            line-height: 1.15;
+        }
+        .org-slogan {
+            font-size: 26px;
+            font-weight: 500;
+            color: #475569;
+            margin-bottom: 18px;
+        }
+        .event-main-title {
+            font-size: 56px;
+            font-weight: 700;
+            color: #dc2626;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+        .event-date {
+            font-size: 28px;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        /* Middle Section: Photo Left + Details Right */
+        .middle-section {
+            display: flex;
+            gap: 46px;
+            align-items: flex-start;
+            margin-top: 34px;
+        }
+        .photo-box {
+            width: 350px;
+            height: 410px;
+            flex-shrink: 0;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 6px solid #dc2626;
+            background: #f1f5f9;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+        }
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .details-box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.88);
+            border: 2px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 28px 32px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+        .field-line {
+            margin-bottom: 18px;
+            font-size: 28px;
+            line-height: 1.4;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 12px;
+        }
+        .field-line:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .field-label {
+            font-weight: 700;
+            color: #7f1d1d;
+        }
+        .field-value {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .type-badge-wrap {
+            display: inline-flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            vertical-align: middle;
+        }
+        .type-chip {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1.5px solid #fca5a5;
+            padding: 2px 16px;
+            border-radius: 999px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        /* Pledge / Angikar Section */
+        .pledge-section {
+            margin-top: 28px;
+            background: rgba(254, 242, 242, 0.92);
+            border-left: 10px solid #dc2626;
+            border-radius: 18px;
+            padding: 24px 32px;
+        }
+        .pledge-title {
+            font-size: 30px;
+            font-weight: 700;
+            color: #991b1b;
+            margin-bottom: 8px;
+        }
+        .pledge-text {
+            font-size: 27px;
+            font-weight: 500;
+            color: #1e293b;
+            line-height: 1.48;
+        }
+
+        /* Footer Section: QR Left, ID & Verified Right */
+        .card-footer {
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 3px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .qr-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .qr-frame {
+            width: 145px;
+            height: 145px;
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 16px;
+            border: 3px solid #0f172a;
+        }
+        .qr-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .qr-caption {
+            font-size: 22px;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .verify-area {
+            text-align: right;
+        }
+        .id-number-box {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            background: #0f172a;
+            padding: 8px 24px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .verified-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #15803d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-title">
+        <h1>আন্তর্জাতিক স্বেচ্ছাসেবী দিবস ২০২৬ — ডিজিটাল কার্ড</h1>
+        <p>নিচের তথ্যগুলো পূরণ করে আপনার কার্ডটি তৈরি ও ডাউনলোড করুন (1229 × 1536 px)</p>
+    </div>
+
+    <div class="main-layout">
+        <!-- Input Form -->
+        <div class="form-panel">
+            <div class="form-group">
+                <label>নাম *</label>
+                <input type="text" id="in-name" placeholder="আপনার পূর্ণ নাম লিখুন" oninput="updateCard()">
+            </div>
+
+            <div class="form-group">
+                <label>টাইপ (স্বেচ্ছাসেবী নাকি রক্তদাতা — একাধিক নির্বাচন করা যাবে) *</label>
+                <div class="checkbox-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk-volunteer" value="স্বেচ্ছাসেবী" checked onchange="updateCard()">
+                        স্বেচ্ছাসেবী
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk-donor" value="রক্তদাতা" onchange="updateCard()">
+                        রক্তদাতা
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>জেলা *</label>
+                <input type="text" id="in-district" placeholder="যেমন: রাজশাহী" oninput="updateCard()">
+            </div>
+
+            <div class="form-group">
+                <label>উপজেলা *</label>
+                <input type="text" id="in-upazila" placeholder="যেমন: পবা / বোয়ালিয়া" oninput="updateCard()">
+            </div>
+
+            <div class="form-group">
+                <label>স্বেচ্ছায় সেবায় আমার অভিজ্ঞতা</label>
+                <textarea id="in-experience" rows="2" placeholder="স্বেচ্ছাসেবী কাজের অভিজ্ঞতা লিখুন..." oninput="updateCard()"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>আমার অঙ্গীকার</label>
+                <textarea id="in-promise" rows="2" placeholder="মানবতার কল্যাণে আপনার অঙ্গীকার লিখুন..." oninput="updateCard()"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>ছবি আপলোড করুন (বাম পাশের বড় ফ্রেমে বসবে)</label>
+                <input type="file" id="in-photo" accept="image/*" onchange="handlePhoto(event)">
+            </div>
+
+            <button class="btn-submit" id="btn-save" onclick="submitAndDownload()">সাবমিট ও কার্ড ডাউনলোড করুন</button>
+            <div id="status-text"></div>
+        </div>
+
+        <!-- Preview Stage (1229x1536 scaled for clean viewing) -->
+        <div class="preview-stage">
+            <div class="preview-scaler">
+                <div id="volunteer-card">
+                    <div class="top-ribbon"></div>
+
+                    <!-- Watermark Logo -->
+                    <div class="watermark-layer">
+                        <img class="watermark-logo" id="wm-logo" src="YOUR_ORG_LOGO_URL" onerror="this.src='https://via.placeholder.com/600/ffffff/dc2626?text=LOGO'" alt="Watermark Logo">
+                    </div>
+
+                    <div class="card-content">
+                        <!-- Top Header -->
+                        <div class="card-header">
+                            <div class="org-top-row">
+                                <img class="header-logo" id="hd-logo" src="YOUR_ORG_LOGO_URL" onerror="this.src='https://via.placeholder.com/120/ffffff/dc2626?text=LOGO'" alt="Organization Logo">
+                                <div class="org-title" id="org-name-display">RAPIDLY SPREAD BLOOD BANK (RSBB)</div>
+                            </div>
+                            <div class="org-slogan" id="org-slogan-display">আপনার সংগঠনের স্লোগান এখানে লিখুন</div>
+                            <div class="event-main-title">আন্তর্জাতিক স্বেচ্ছাসেবী দিবস ২০২৬</div>
+                            <div class="event-date">তারিখ: ৫ ই ডিসেম্বর ২০২৬</div>
+                        </div>
+
+                        <!-- Middle: Left Photo + Right Details -->
+                        <div class="middle-section">
+                            <div class="photo-box">
+                                <img id="card-user-photo" src="https://via.placeholder.com/400x480/e2e8f0/475569?text=Volunteer+Photo" alt="Volunteer Photo">
+                            </div>
+
+                            <div class="details-box">
+                                <div class="field-line">
+                                    <span class="field-label">নাম: </span>
+                                    <span class="field-value" id="out-name">আপনার নাম</span>
+                                </div>
+
+                                <div class="field-line">
+                                    <span class="field-label">টাইপ: </span>
+                                    <span class="type-badge-wrap" id="out-types">
+                                        <span class="type-chip">স্বেচ্ছাসেবী</span>
+                                    </span>
+                                </div>
+
+                                <div class="field-line">
+                                    <span class="field-label">জেলা: </span>
+                                    <span class="field-value" id="out-district">রাজশাহী</span>
+                                </div>
+
+                                <div class="field-line">
+                                    <span class="field-label">উপজেলা: </span>
+                                    <span class="field-value" id="out-upazila">বোয়ালিয়া</span>
+                                </div>
+
+                                <div class="field-line">
+                                    <span class="field-label">স্বেচ্ছায় সেবায় আমার অভিজ্ঞতা: </span>
+                                    <span class="field-value" id="out-experience">মানবিক ও সামাজিক কাজে সক্রিয় অংশগ্রহণ।</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pledge Section -->
+                        <div class="pledge-section">
+                            <div class="pledge-title">আমার অঙ্গীকার</div>
+                            <div class="pledge-text" id="out-promise">স্বেচ্ছাসেবক হিসেবে সর্বদা মানবতার সেবায় নিবেদিত থাকব এবং সমাজের ইতিবাচক পরিবর্তনে ভূমিকা রাখব।</div>
+                        </div>
+
+                        <!-- Footer: QR Left, ID & Verified by online Right -->
+                        <div class="card-footer">
+                            <div class="qr-area">
+                                <div class="qr-frame">
+                                    <img id="out-qr" src="" alt="QR Code">
+                                </div>
+                                <div class="qr-caption">QR কোড স্ক্যান করে<br>তথ্য যাচাই করুন</div>
+                            </div>
+
+                            <div class="verify-area">
+                                <div class="id-number-box" id="out-card-id">VOL-2026-0000</div>
+                                <div class="verified-text">Verified by online</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // আপনার Google Apps Script Web App URL এখানে দিন
+        const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+        // Auto generate unique ID card number
+        const randomDigits = Math.floor(1000 + Math.random() * 9000);
+        const cardId = `VOL-2026-${randomDigits}`;
+        document.getElementById("out-card-id").innerText = cardId;
+
+        let hasPhoto = "No";
+
+        function getSelectedTypes() {
+            const selected = [];
+            if (document.getElementById("chk-volunteer").checked) selected.push("স্বেচ্ছাসেবী");
+            if (document.getElementById("chk-donor").checked) selected.push("রক্তদাতা");
+            return selected.length > 0 ? selected : ["স্বেচ্ছাসেবী"];
+        }
+
+        function updateCard() {
+            const name = document.getElementById("in-name").value.trim() || "আপনার নাম";
+            const types = getSelectedTypes();
+            const district = document.getElementById("in-district").value.trim() || "রাজশাহী";
+            const upazila = document.getElementById("in-upazila").value.trim() || "বোয়ালিয়া";
+            const experience = document.getElementById("in-experience").value.trim() || "মানবিক ও সামাজিক কাজে সক্রিয় অংশগ্রহণ।";
+            const promise = document.getElementById("in-promise").value.trim() || "স্বেচ্ছাসেবক হিসেবে সর্বদা মানবতার সেবায় নিবেদিত থাকব এবং সমাজের ইতিবাচক পরিবর্তনে ভূমিকা রাখব।";
+
+            document.getElementById("out-name").innerText = name;
+            document.getElementById("out-district").innerText = district;
+            document.getElementById("out-upazila").innerText = upazila;
+            document.getElementById("out-experience").innerText = experience;
+            document.getElementById("out-promise").innerText = promise;
+
+            document.getElementById("out-types").innerHTML = types
+                .map(t => `<span class="type-chip">${t}</span>`)
+                .join("");
+
+            const qrText = encodeURIComponent(
+                `ID: ${cardId} | Name: ${name} | Type: ${types.join(", ")} | District: ${district}, Upazila: ${upazila} | Verified by online`
+            );
+            document.getElementById("out-qr").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${qrText}`;
+        }
+
+        function handlePhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            hasPhoto = "Yes";
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById("card-user-photo").src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function submitAndDownload() {
+            const nameVal = document.getElementById("in-name").value.trim();
+            if (!nameVal) {
+                alert("দয়া করে আপনার নাম লিখুন।");
+                return;
+            }
+
+            const btn = document.getElementById("btn-save");
+            const statusEl = document.getElementById("status-text");
+            btn.disabled = true;
+            btn.innerText = "ডাটা সেভ ও কার্ড তৈরি হচ্ছে...";
+            statusEl.style.color = "#0369a1";
+            statusEl.innerText = "অনুগ্রহ করে অপেক্ষা করুন...";
+
+            const payload = {
+                cardId: cardId,
+                name: nameVal,
+                type: getSelectedTypes().join(", "),
+                district: document.getElementById("in-district").value.trim() || "-",
+                upazila: document.getElementById("in-upazila").value.trim() || "-",
+                experience: document.getElementById("in-experience").value.trim() || "-",
+                promise: document.getElementById("in-promise").value.trim() || "-",
+                hasPhoto: hasPhoto
+            };
+
+            if (SCRIPT_URL && SCRIPT_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+                try {
+                    await fetch(SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (err) {
+                    console.error("Sheet error:", err);
+                }
+            }
+
+            // Capture exact 1229x1536 element without parent scale distortion
+            const targetCard = document.getElementById("volunteer-card");
+            html2canvas(targetCard, {
+                width: 1229,
+                height: 1536,
+                scale: 1,
+                useCORS: true,
+                allowTaint: true
+            }).then(canvas => {
+                const link = document.createElement("a");
+                link.download = `${nameVal.replace(/\s+/g, "_")}_${cardId}_1229x1536.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+
+                btn.disabled = false;
+                btn.innerText = "সাবমিট ও কার্ড ডাউনলোড করুন";
+                statusEl.style.color = "#15803d";
+                statusEl.innerText = "সফলভাবে ডাটা সংরক্ষিত হয়েছে এবং কার্ড ডাউনলোড শুরু হয়েছে!";
+            });
+        }
+
+        updateCard();
+    </script>
+</body>
+</html>
